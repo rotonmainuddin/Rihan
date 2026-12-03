@@ -142,7 +142,7 @@ export const BanglaWorld: React.FC<BanglaWorldProps> = ({ onEarnStar, onSpeaking
             </div>
           </div>
 
-          <div className="flex items-center gap-2 bg-amber-100/70 p-1.5 rounded-2xl border border-amber-200 shrink-0">
+          <div className="flex flex-wrap justify-center items-center gap-2 bg-amber-100/70 p-1.5 rounded-2xl border border-amber-200">
             <button
               type="button"
               onClick={() => {

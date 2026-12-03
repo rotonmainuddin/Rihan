@@ -81,7 +81,7 @@ export const ArabicWorld: React.FC<ArabicWorldProps> = ({ onEarnStar, onSpeaking
             </div>
           </div>
 
-          <div className="flex items-center gap-2 bg-teal-100/70 p-1.5 rounded-2xl border border-teal-200 shrink-0">
+          <div className="flex flex-wrap justify-center items-center gap-2 bg-teal-100/70 p-1.5 rounded-2xl border border-teal-200">
             <button
               type="button"
               onClick={() => {

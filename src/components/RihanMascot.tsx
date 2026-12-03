@@ -8,6 +8,7 @@ interface RihanMascotProps {
   isSpeaking?: boolean;
   onMascotClick?: () => void;
   variant?: 'floating' | 'inline';
+  hideBubbleOnMobile?: boolean;
 }
 
 export const RihanCharacterSVG: React.FC<{
@@ -237,6 +238,7 @@ export const RihanMascot: React.FC<RihanMascotProps> = ({
   isSpeaking = false,
   onMascotClick,
   variant = 'floating',
+  hideBubbleOnMobile = false,
 }) => {
   const [minimized, setMinimized] = useState(false);
 
@@ -257,7 +259,9 @@ export const RihanMascot: React.FC<RihanMascotProps> = ({
       {!minimized && (
         <div
           key={message}
-          className="pointer-events-auto animate-pop-in relative bg-white border-2 border-amber-300 rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-lg max-w-[215px] sm:max-w-[270px]"
+          className={`pointer-events-auto animate-pop-in relative bg-white border-2 border-amber-300 rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-lg max-w-[215px] sm:max-w-[270px] ${
+            hideBubbleOnMobile ? 'hidden sm:block' : ''
+          }`}
         >
           <button
             type="button"

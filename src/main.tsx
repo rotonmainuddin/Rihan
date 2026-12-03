@@ -4,8 +4,44 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
-if (typeof window !== 'undefined') {
-  registerSW({ immediate: true });
+if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+  if (import.meta.env.DEV) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.getRegistrations().then(async (regs) => {
+      if (regs.length > 0) {
+        await Promise.all(regs.map((r) => r.unregister()));
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+        if (hadController && !sessionStorage.getItem('dev_sw_cleaned')) {
+          sessionStorage.setItem('dev_sw_cleaned', '1');
+          window.location.reload();
+        }
+      }
+    });
+  } else {
+    let refreshing = false;
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+
+    registerSW({
+      immediate: true,
+      onRegisteredSW(_swUrl, registration) {
+        if (!registration) return;
+        registration.update().catch(() => undefined);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            registration.update().catch(() => undefined);
+          }
+        });
+      },
+    });
+  }
 }
 
 interface ErrorBoundaryState {

@@ -366,8 +366,8 @@ export default function App() {
       </section>
 
       {/* 6 Learning World 3D Navigation Tabs */}
-      <nav aria-label="Learning Modules" className="max-w-6xl mx-auto px-4 pt-4 sm:pt-5">
-        <div className="flex sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-2.5 overflow-x-auto no-scrollbar pb-2">
+      <nav aria-label="Learning Modules" className="max-w-6xl mx-auto px-3 sm:px-4 pt-3 sm:pt-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5 pb-1">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -375,12 +375,12 @@ export default function App() {
                 key={tab.id}
                 type="button"
                 onClick={() => handleTabChange(tab)}
-                className={`tile-3d flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-2 font-bangla text-sm sm:text-base font-bold cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`tile-3d flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border-2 font-bangla text-xs sm:text-base font-bold cursor-pointer whitespace-nowrap min-w-0 ${
                   isActive ? `${tab.activeClass} -translate-y-0.5` : tab.inactiveClass
                 }`}
               >
-                <span className="text-lg sm:text-xl leading-none font-bold">{tab.badge}</span>
-                <span>{tab.label}</span>
+                <span className="text-base sm:text-xl leading-none font-bold shrink-0">{tab.badge}</span>
+                <span className="truncate">{tab.label}</span>
               </button>
             );
           })}
@@ -417,6 +417,7 @@ export default function App() {
         mood={mascotMood}
         isSpeaking={isSpeaking}
         onMascotClick={handleMascotClick}
+        hideBubbleOnMobile={activeTab === 'board'}
       />
 
       {/* Parental Gate & Sleep Screen */}
