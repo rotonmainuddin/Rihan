@@ -649,7 +649,10 @@ export function speakText(text: string, options: SpeakOptions = {}) {
       if (speechGeneration !== genId || isMutedGlobal) return;
       if (decoded) {
         if (ctx.state === 'suspended') {
-          await ctx.resume().catch(() => {});
+          await Promise.race([
+            ctx.resume().catch(() => {}),
+            new Promise((resolve) => setTimeout(resolve, 300)),
+          ]);
         }
         if (speechGeneration !== genId || isMutedGlobal) return;
         if (ctx.state === 'running') {

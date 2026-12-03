@@ -252,36 +252,36 @@ export default function App() {
 
       {/* Top Bar featuring Rihan's Face App Icon */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-amber-200 shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3">
           {/* App Brand with Rihan's Full-Face App Icon */}
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="clay-badge-3d w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-400 p-0.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="clay-badge-3d w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-400 p-0.5 shrink-0">
               <RihanFaceAvatar
                 className="w-full h-full rounded-[14px] border-2 border-white"
                 alt="Rihan App Icon"
               />
             </div>
             <div className="min-w-0">
-              <h1 className="font-cartoon text-base sm:text-xl font-bold text-slate-900 truncate leading-tight">
+              <h1 className="font-cartoon text-sm sm:text-xl font-bold text-slate-900 truncate leading-tight">
                 Rihan Intelligence Book
               </h1>
-              <p className="font-bangla text-xs font-semibold text-amber-700 truncate">
+              <p className="font-bangla text-[11px] sm:text-xs font-semibold text-amber-700 truncate">
                 রিহান ইন্টেলিজেন্স বুক · 3D Edition
               </p>
             </div>
           </div>
 
           {/* Right Controls: Install App, Star Counter, Sound Toggle, Parental Lock */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <PWAInstallButton />
             <div
-              className={`clay-badge-3d inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-amber-100 border-2 border-amber-300 text-amber-900 font-bold transition-transform ${
+              className={`clay-badge-3d inline-flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-amber-100 border-2 border-amber-300 text-amber-900 font-bold transition-transform ${
                 starPop ? 'scale-115' : 'scale-100'
               }`}
               title="রিহানের অর্জিত তারা (Rihan's Stars)"
             >
               <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-amber-400 text-amber-500" />
-              <span className="font-cartoon text-base sm:text-lg tabular-nums">{stars}</span>
+              <span className="font-cartoon text-sm sm:text-lg tabular-nums">{stars}</span>
             </div>
 
             <button
@@ -289,13 +289,13 @@ export default function App() {
               onClick={handleToggleMute}
               aria-label={isMutedState ? 'Unmute Sound' : 'Mute Sound'}
               title={isMutedState ? 'শব্দ চালু করো' : 'শব্দ বন্ধ করো'}
-              className={`tile-3d w-10 h-10 sm:w-11 sm:h-11 rounded-2xl border-2 flex items-center justify-center cursor-pointer ${
+              className={`tile-3d w-9 h-9 sm:w-11 sm:h-11 rounded-2xl border-2 flex items-center justify-center cursor-pointer ${
                 isMutedState
                   ? 'bg-rose-100 border-rose-300 text-rose-700'
                   : 'bg-sky-100 border-sky-300 text-sky-700 hover:bg-sky-200'
               }`}
             >
-              {isMutedState ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+              {isMutedState ? <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" /> : <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
 
             <button
@@ -306,9 +306,9 @@ export default function App() {
               }}
               aria-label="Parental Control"
               title="অভিভাবক নিয়ন্ত্রণ"
-              className="tile-3d w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 text-slate-700 flex items-center justify-center cursor-pointer"
+              className="tile-3d w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 text-slate-700 flex items-center justify-center cursor-pointer"
             >
-              <Lock className="w-5 h-5" />
+              <Lock className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
         </div>
@@ -402,7 +402,9 @@ export default function App() {
           {activeTab === 'arabic' && (
             <ArabicWorld onEarnStar={handleEarnStar} onSpeakingChange={setIsSpeaking} />
           )}
-          {activeTab === 'board' && <MagicBoard onEarnStar={handleEarnStar} />}
+          {activeTab === 'board' && (
+            <MagicBoard onEarnStar={handleEarnStar} onSpeakingChange={setIsSpeaking} />
+          )}
           {activeTab === 'balloon' && (
             <BalloonGame onEarnStar={handleEarnStar} onSpeakingChange={setIsSpeaking} />
           )}

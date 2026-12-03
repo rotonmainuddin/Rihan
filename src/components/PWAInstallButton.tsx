@@ -29,9 +29,9 @@ export const PWAInstallButton: React.FC = () => {
         type="button"
         onClick={handleClick}
         title="ফোনে অ্যাপ হিসেবে ইনস্টল করুন"
-        className="tile-3d inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white border-2 border-emerald-700 font-bangla text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap"
+        className="tile-3d inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white border-2 border-emerald-700 font-bangla text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap"
       >
-        <Download className="w-4 h-4 shrink-0" />
+        <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
         <span className="hidden sm:inline">ইনস্টল অ্যাপ</span>
         <span className="sm:hidden">Install</span>
       </button>

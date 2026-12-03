@@ -60,3 +60,22 @@ export interface ColorItem {
   nameBn: string;
   hex: string;
 }
+
+export type TracingCategory =
+  | 'bangla-swara'
+  | 'bangla-byanjan'
+  | 'english-upper'
+  | 'english-lower'
+  | 'math-bn'
+  | 'math-en'
+  | 'arabic'
+  | 'free';
+
+export interface TracingGuideItem {
+  id: string;
+  label: string;
+  category: TracingCategory;
+  fontClass: 'font-bangla' | 'font-cartoon' | 'font-arabic';
+  speech?: string;
+  lang?: 'bn-BD' | 'en-US' | 'ar-SA';
+}

@@ -6,6 +6,7 @@ import {
   EnglishLetter,
   Rhyme,
   ShapeItem,
+  TracingGuideItem,
 } from '../types';
 
 export const BANGLA_SWARABARNA: BanglaLetter[] = [
@@ -277,6 +278,52 @@ export const MATH_NUMBERS = [
   { value: 10, bn: '১০', bnWord: 'দশ', enWord: 'Ten', emoji: '🥝' },
 ];
 
+const BN_DIGIT_CHARS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+
+export function toBanglaDigits(n: number): string {
+  return String(n)
+    .split('')
+    .map((ch) => BN_DIGIT_CHARS[Number(ch)] ?? ch)
+    .join('');
+}
+
+const BN_NUMBER_WORDS_0_100 = [
+  'শূন্য', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়', 'দশ',
+  'এগারো', 'বারো', 'তেরো', 'চৌদ্দ', 'পনেরো', 'ষোলো', 'সতেরো', 'আঠারো', 'উনিশ', 'বিশ',
+  'একুশ', 'বাইশ', 'তেইশ', 'চব্বিশ', 'পঁচিশ', 'ছাব্বিশ', 'সাতাশ', 'আটাশ', 'ঊনত্রিশ', 'ত্রিশ',
+  'একত্রিশ', 'বত্রিশ', 'তেত্রিশ', 'চৌত্রিশ', 'পঁয়ত্রিশ', 'ছত্রিশ', 'সাঁইত্রিশ', 'আটত্রিশ', 'ঊনচল্লিশ', 'চল্লিশ',
+  'একচল্লিশ', 'বিয়াল্লিশ', 'তেতাল্লিশ', 'চুয়াল্লিশ', 'পঁয়তাল্লিশ', 'ছেচল্লিশ', 'সাতচল্লিশ', 'আটচল্লিশ', 'ঊনপঞ্চাশ', 'পঞ্চাশ',
+  'একান্ন', 'বায়ান্ন', 'তিপ্পান্ন', 'চুয়ান্ন', 'পঞ্চান্ন', 'ছাপ্পান্ন', 'সাতান্ন', 'আটান্ন', 'ঊনষাট', 'ষাট',
+  'একষট্টি', 'বাষট্টি', 'তেষট্টি', 'চৌষট্টি', 'পঁয়ষট্টি', 'ছেষট্টি', 'সাতষট্টি', 'আটষট্টি', 'ঊনসত্তর', 'সত্তর',
+  'একাত্তর', 'বাহাত্তর', 'তিয়াত্তর', 'চুয়াত্তর', 'পঁচাত্তর', 'ছিয়াত্তর', 'সাতাত্তর', 'আটাত্তর', 'ঊনআশি', 'আশি',
+  'একাশি', 'বিরাশি', 'তিরাশি', 'চুরাশি', 'পঁচাশি', 'ছিয়াশি', 'সাতাশি', 'অষ্টাশি', 'ঊননব্বই', 'নব্বই',
+  'একানব্বই', 'বিরানব্বই', 'তিরানব্বই', 'চুরানব্বই', 'পঁচানব্বই', 'ছিয়ানব্বই', 'সাতানব্বই', 'আটানব্বই', 'নিরানব্বই', 'একশো',
+];
+
+const EN_ONES_0_19 = [
+  'Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+  'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen',
+];
+
+const EN_TENS = [
+  '', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety',
+];
+
+function toEnglishNumberWord(n: number): string {
+  if (n < 20) return EN_ONES_0_19[n];
+  if (n === 100) return 'One Hundred';
+  const tens = Math.floor(n / 10);
+  const ones = n % 10;
+  return ones === 0 ? EN_TENS[tens] : `${EN_TENS[tens]}-${EN_ONES_0_19[ones]}`;
+}
+
+export const NUMBER_DATA_0_TO_100 = Array.from({ length: 101 }, (_, value) => ({
+  value,
+  bn: toBanglaDigits(value),
+  bnWord: BN_NUMBER_WORDS_0_100[value],
+  enWord: toEnglishNumberWord(value),
+}));
+
 export const SHAPES: ShapeItem[] = [
   { id: 'circle', nameEn: 'Circle', nameBn: 'বৃত্ত' },
   { id: 'square', nameEn: 'Square', nameBn: 'বর্গ' },
@@ -370,16 +417,67 @@ export const ISLAMIC_DUAS: DuaItem[] = [
   },
 ];
 
-export const TRACING_GUIDES = [
-  { id: 'অ', label: 'অ (বাংলা)' },
-  { id: 'আ', label: 'আ (বাংলা)' },
-  { id: 'ক', label: 'ক (বাংলা)' },
-  { id: 'A', label: 'A (English)' },
-  { id: 'B', label: 'B (English)' },
-  { id: 'C', label: 'C (English)' },
-  { id: '১', label: '১ (সংখ্যা)' },
-  { id: '2', label: '2 (Number)' },
-  { id: 'ا', label: 'ا (আলিফ)' },
-  { id: 'ب', label: 'ب (বা)' },
-  { id: '', label: 'ফ্রি ড্রয়িং (Free Draw)' },
+export const TRACING_GUIDES: TracingGuideItem[] = [
+  ...BANGLA_SWARABARNA.map((item) => ({
+    id: item.letter,
+    label: `${item.letter} - ${item.word}`,
+    category: 'bangla-swara' as const,
+    fontClass: 'font-bangla' as const,
+    speech: item.speech,
+    lang: 'bn-BD' as const,
+  })),
+  ...BANGLA_BYANJANBARNA.map((item) => ({
+    id: item.letter,
+    label: `${item.letter} - ${item.word}`,
+    category: 'bangla-byanjan' as const,
+    fontClass: 'font-bangla' as const,
+    speech: item.speech,
+    lang: 'bn-BD' as const,
+  })),
+  ...ENGLISH_LETTERS.map((item) => ({
+    id: item.upper,
+    label: `${item.upper} - ${item.word}`,
+    category: 'english-upper' as const,
+    fontClass: 'font-cartoon' as const,
+    speech: item.phonics,
+    lang: 'en-US' as const,
+  })),
+  ...ENGLISH_LETTERS.map((item) => ({
+    id: item.lower,
+    label: `${item.lower} - ${item.word}`,
+    category: 'english-lower' as const,
+    fontClass: 'font-cartoon' as const,
+    speech: item.phonics,
+    lang: 'en-US' as const,
+  })),
+  ...NUMBER_DATA_0_TO_100.map((item) => ({
+    id: item.bn,
+    label: `${item.bn} - ${item.bnWord}`,
+    category: 'math-bn' as const,
+    fontClass: 'font-bangla' as const,
+    speech: item.bnWord,
+    lang: 'bn-BD' as const,
+  })),
+  ...NUMBER_DATA_0_TO_100.map((item) => ({
+    id: String(item.value),
+    label: `${item.value} - ${item.enWord}`,
+    category: 'math-en' as const,
+    fontClass: 'font-cartoon' as const,
+    speech: item.enWord,
+    lang: 'en-US' as const,
+  })),
+  ...ARABIC_LETTERS.map((item) => ({
+    id: item.letter,
+    label: `${item.letter} - ${item.nameBn} (${item.nameEn})`,
+    category: 'arabic' as const,
+    fontClass: 'font-arabic' as const,
+    speech: item.speech,
+    lang: 'ar-SA' as const,
+  })),
+  {
+    id: '',
+    label: 'ফ্রি ড্রয়িং (Free Draw)',
+    category: 'free',
+    fontClass: 'font-bangla',
+  },
 ];

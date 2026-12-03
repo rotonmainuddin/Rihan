@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Calculator, Palette, Sparkles, Volume2 } from 'lucide-react';
-import { COLORS, MATH_NUMBERS, SHAPES } from '../data/learningData';
+import { COLORS, MATH_NUMBERS, NUMBER_DATA_0_TO_100, SHAPES } from '../data/learningData';
 import { ColorItem, ShapeItem } from '../types';
 import { playChimeSound, playOopsSound, playPopSound, playTapSound, speakText } from '../utils/audio';
 
@@ -52,7 +52,9 @@ export const FunMath: React.FC<FunMathProps> = ({ onEarnStar, onSpeakingChange }
   const [subTab, setSubTab] = useState<'counting' | 'monkey' | 'shapes'>('counting');
 
   const [numLang, setNumLang] = useState<'bn' | 'en'>('bn');
+  const [countingRange, setCountingRange] = useState<'1-10' | '0-100'>('1-10');
   const [selectedNum, setSelectedNum] = useState(MATH_NUMBERS[2]);
+  const [selected100Num, setSelected100Num] = useState(NUMBER_DATA_0_TO_100[0]);
   const [tappedFruits, setTappedFruits] = useState<number[]>([]);
 
   const [question, setQuestion] = useState<MathQuestion>(() => generateQuestion());
@@ -73,6 +75,21 @@ export const FunMath: React.FC<FunMathProps> = ({ onEarnStar, onSpeakingChange }
       onEnd: () => onSpeakingChange(false),
     });
     onEarnStar(1, `সাবাশ রিহান! এটি ${spoken} ${item.emoji}`);
+  };
+
+  const handleSelect100Number = (item: (typeof NUMBER_DATA_0_TO_100)[number]) => {
+    playPopSound();
+    setSelected100Num(item);
+    const spokenWord = numLang === 'bn' ? item.bnWord : item.enWord;
+    speakText(spokenWord, {
+      lang: numLang === 'bn' ? 'bn-BD' : 'en-US',
+      onStart: () => onSpeakingChange(true),
+      onEnd: () => onSpeakingChange(false),
+    });
+    onEarnStar(
+      1,
+      `সাবাশ রিহান! ${numLang === 'bn' ? item.bn : item.value} = ${spokenWord}!`
+    );
   };
 
   const handleFruitTap = (idx: number) => {
@@ -311,98 +328,203 @@ export const FunMath: React.FC<FunMathProps> = ({ onEarnStar, onSpeakingChange }
         </div>
       </div>
 
-      {/* MODE 1: Counting 1-10 / ১-১০ */}
+      {/* MODE 1: Counting 1-10 / ০-১০০ */}
       {subTab === 'counting' && (
         <div className="space-y-6">
           <div className="flex items-center justify-between flex-wrap gap-3">
-            <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl border-2 border-emerald-200">
-              <button
-                type="button"
-                onClick={() => {
-                  playTapSound();
-                  setNumLang('bn');
-                }}
-                className={`px-4 py-2 rounded-xl font-bangla text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
-                  numLang === 'bn' ? 'bg-emerald-500 text-white' : 'text-slate-700 hover:bg-emerald-50'
-                }`}
-              >
-                বাংলা (১ - ১০)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  playTapSound();
-                  setNumLang('en');
-                }}
-                className={`px-4 py-2 rounded-xl font-cartoon text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
-                  numLang === 'en' ? 'bg-sky-500 text-white' : 'text-slate-700 hover:bg-sky-50'
-                }`}
-              >
-                English (1 - 10)
-              </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl border-2 border-emerald-200">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
+                    setNumLang('bn');
+                  }}
+                  className={`px-3.5 py-2 rounded-xl font-bangla text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    numLang === 'bn' ? 'bg-emerald-500 text-white' : 'text-slate-700 hover:bg-emerald-50'
+                  }`}
+                >
+                  বাংলা সংখ্যা
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
+                    setNumLang('en');
+                  }}
+                  className={`px-3.5 py-2 rounded-xl font-cartoon text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    numLang === 'en' ? 'bg-sky-500 text-white' : 'text-slate-700 hover:bg-sky-50'
+                  }`}
+                >
+                  English Numbers
+                </button>
+              </div>
+
+              <div className="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border-2 border-amber-200">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
+                    setCountingRange('1-10');
+                  }}
+                  className={`px-3.5 py-2 rounded-xl font-bangla text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    countingRange === '1-10' ? 'bg-amber-500 text-white' : 'text-slate-700 hover:bg-amber-50'
+                  }`}
+                >
+                  {numLang === 'bn' ? '১ - ১০ (ফল গণনা)' : '1 - 10 (Fruits)'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
+                    setCountingRange('0-100');
+                  }}
+                  className={`px-3.5 py-2 rounded-xl font-bangla text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    countingRange === '0-100' ? 'bg-indigo-500 text-white' : 'text-slate-700 hover:bg-indigo-50'
+                  }`}
+                >
+                  {numLang === 'bn' ? '০ - ১০০ (সব সংখ্যা)' : '0 - 100 (All Numbers)'}
+                </button>
+              </div>
             </div>
+
             <span className="font-bangla text-sm text-slate-600">
-              ফলের ওপর ট্যাপ করে একে একে গুনো!
+              {countingRange === '1-10'
+                ? 'ফলের ওপর ট্যাপ করে একে একে গুনো!'
+                : 'যেকোনো সংখ্যায় (০–১০০) ট্যাপ করে উচ্চারণ শুনো!'}
             </span>
           </div>
 
-          <div className="grid grid-cols-5 sm:grid-cols-10 gap-2.5">
-            {MATH_NUMBERS.map((item) => {
-              const active = selectedNum.value === item.value;
-              return (
-                <button
-                  key={item.value}
-                  type="button"
-                  onClick={() => handleSelectNumber(item)}
-                  className={`tile-3d py-3.5 rounded-2xl border-2 font-bold text-2xl sm:text-3xl cursor-pointer tabular-nums ${
-                    active
-                      ? 'bg-emerald-500 text-white border-emerald-700 scale-105'
-                      : 'bg-white text-slate-800 border-emerald-200 hover:border-emerald-400'
-                  }`}
-                >
-                  {numLang === 'bn' ? item.bn : item.value}
-                </button>
-              );
-            })}
-          </div>
+          {countingRange === '1-10' ? (
+            <>
+              <div className="grid grid-cols-5 sm:grid-cols-10 gap-2.5">
+                {MATH_NUMBERS.map((item) => {
+                  const active = selectedNum.value === item.value;
+                  return (
+                    <button
+                      key={item.value}
+                      type="button"
+                      onClick={() => handleSelectNumber(item)}
+                      className={`tile-3d py-3.5 rounded-2xl border-2 font-bold text-2xl sm:text-3xl cursor-pointer tabular-nums ${
+                        active
+                          ? 'bg-emerald-500 text-white border-emerald-700 scale-105'
+                          : 'bg-white text-slate-800 border-emerald-200 hover:border-emerald-400'
+                      }`}
+                    >
+                      {numLang === 'bn' ? item.bn : item.value}
+                    </button>
+                  );
+                })}
+              </div>
 
-          <div className="card-3d bg-gradient-to-br from-emerald-50 via-white to-lime-50 border-2 border-emerald-300 rounded-3xl p-6 sm:p-8 text-center">
-            <div className="clay-badge-3d inline-flex items-center gap-4 bg-white border-2 border-emerald-200 rounded-3xl px-7 py-4">
-              <span className="text-5xl sm:text-6xl font-bold text-emerald-600 tabular-nums">
-                {numLang === 'bn' ? selectedNum.bn : selectedNum.value}
-              </span>
-              <span className="text-3xl text-slate-300">=</span>
-              <span className="font-bangla text-3xl sm:text-4xl font-bold text-slate-800">
-                {numLang === 'bn' ? selectedNum.bnWord : selectedNum.enWord}
-              </span>
-            </div>
+              <div className="card-3d bg-gradient-to-br from-emerald-50 via-white to-lime-50 border-2 border-emerald-300 rounded-3xl p-6 sm:p-8 text-center">
+                <div className="clay-badge-3d inline-flex items-center gap-4 bg-white border-2 border-emerald-200 rounded-3xl px-7 py-4">
+                  <span className="text-5xl sm:text-6xl font-bold text-emerald-600 tabular-nums">
+                    {numLang === 'bn' ? selectedNum.bn : selectedNum.value}
+                  </span>
+                  <span className="text-3xl text-slate-300">=</span>
+                  <span className="font-bangla text-3xl sm:text-4xl font-bold text-slate-800">
+                    {numLang === 'bn' ? selectedNum.bnWord : selectedNum.enWord}
+                  </span>
+                </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4 min-h-[110px]">
-              {Array.from({ length: selectedNum.value }).map((_, idx) => {
-                const isTapped = tappedFruits.includes(idx);
-                return (
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4 min-h-[110px]">
+                  {Array.from({ length: selectedNum.value }).map((_, idx) => {
+                    const isTapped = tappedFruits.includes(idx);
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => handleFruitTap(idx)}
+                        className={`tile-3d w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 flex flex-col items-center justify-center cursor-pointer select-none ${
+                          isTapped
+                            ? 'bg-amber-100 border-amber-400 scale-110'
+                            : 'bg-white border-emerald-200 animate-float-slow'
+                        }`}
+                        style={{ animationDelay: `${idx * 0.1}s` }}
+                      >
+                        <span className="text-4xl sm:text-5xl drop-shadow-xs">{selectedNum.emoji}</span>
+                        {isTapped && (
+                          <span className="text-xs font-bold text-amber-800 -mt-1 tabular-nums">
+                            {numLang === 'bn' ? toBanglaNum(idx + 1) : idx + 1}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Spotlight Card for 0 - 100 */}
+              <div className="card-3d bg-gradient-to-br from-emerald-50 via-white to-sky-50 border-2 border-emerald-300 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-4 sm:gap-6">
                   <button
-                    key={idx}
                     type="button"
-                    onClick={() => handleFruitTap(idx)}
-                    className={`tile-3d w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 flex flex-col items-center justify-center cursor-pointer select-none ${
-                      isTapped
-                        ? 'bg-amber-100 border-amber-400 scale-110'
-                        : 'bg-white border-emerald-200 animate-float-slow'
-                    }`}
-                    style={{ animationDelay: `${idx * 0.1}s` }}
+                    onClick={() => handleSelect100Number(selected100Num)}
+                    className="tile-3d w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white border-3 border-emerald-400 flex items-center justify-center cursor-pointer"
                   >
-                    <span className="text-4xl sm:text-5xl drop-shadow-xs">{selectedNum.emoji}</span>
-                    {isTapped && (
-                      <span className="text-xs font-bold text-amber-800 -mt-1 tabular-nums">
-                        {numLang === 'bn' ? toBanglaNum(idx + 1) : idx + 1}
-                      </span>
-                    )}
+                    <span className="text-4xl sm:text-5xl font-bold text-emerald-600 tabular-nums">
+                      {numLang === 'bn' ? selected100Num.bn : selected100Num.value}
+                    </span>
                   </button>
-                );
-              })}
-            </div>
-          </div>
+                  <div>
+                    <div className="font-bangla text-xs sm:text-sm font-semibold text-emerald-700">
+                      {numLang === 'bn' ? 'বাংলা সংখ্যা (০ - ১০০)' : 'English Number (0 - 100)'}
+                    </div>
+                    <h3 className="font-bangla text-2xl sm:text-4xl font-bold text-slate-900 mt-0.5">
+                      {numLang === 'bn' ? selected100Num.bnWord : selected100Num.enWord}
+                    </h3>
+                    <p className="font-cartoon text-sm text-slate-500 mt-0.5">
+                      {numLang === 'bn'
+                        ? `English: ${selected100Num.value} (${selected100Num.enWord})`
+                        : `বাংলা: ${selected100Num.bn} (${selected100Num.bnWord})`}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleSelect100Number(selected100Num)}
+                  className="tile-3d inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bangla font-bold text-sm sm:text-base cursor-pointer whitespace-nowrap"
+                >
+                  <Volume2 className="w-4 h-4" />
+                  <span>{numLang === 'bn' ? 'আবার শুনো' : 'Listen Again'}</span>
+                </button>
+              </div>
+
+              {/* Interactive 0 - 100 Number Grid */}
+              <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-2.5">
+                {NUMBER_DATA_0_TO_100.map((item) => {
+                  const active = selected100Num.value === item.value;
+                  return (
+                    <button
+                      key={item.value}
+                      type="button"
+                      onClick={() => handleSelect100Number(item)}
+                      className={`tile-3d py-2.5 px-1 rounded-2xl border-2 flex flex-col items-center justify-center cursor-pointer tabular-nums ${
+                        active
+                          ? 'bg-emerald-500 text-white border-emerald-700 scale-105'
+                          : 'bg-white text-slate-800 border-emerald-200 hover:border-emerald-400 hover:bg-emerald-50/50'
+                      }`}
+                    >
+                      <span className="text-xl sm:text-2xl font-bold leading-none">
+                        {numLang === 'bn' ? item.bn : item.value}
+                      </span>
+                      <span
+                        className={`font-bangla text-[10px] font-semibold mt-1 truncate max-w-full px-1 ${
+                          active ? 'text-emerald-50' : 'text-slate-500'
+                        }`}
+                      >
+                        {numLang === 'bn' ? item.bnWord : item.enWord}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </div>
       )}
 
